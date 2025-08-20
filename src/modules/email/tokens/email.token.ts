@@ -1,0 +1,1 @@
+export const IEMAIL_SERVICE = "IEMAIL_SERVICE";

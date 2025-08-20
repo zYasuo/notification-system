@@ -1,0 +1,22 @@
+# Dockerfile para Desenvolvimento
+FROM node:22-alpine
+
+WORKDIR /app
+
+# Instalar dependências globais úteis para desenvolvimento
+RUN npm install -g @nestjs/cli
+
+# Copiar arquivos de dependências
+COPY package*.json ./
+
+# Instalar todas as dependências (incluindo devDependencies)
+RUN npm ci
+
+# Copiar código fonte
+COPY . .
+
+# Expor porta
+EXPOSE 3000
+
+# Comando para iniciar em modo desenvolvimento
+CMD ["npm", "run", "start:dev"]
